@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
+import NavLinks from "@/components/NavLinks";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,9 +28,24 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex overflow-hidden h-screen`}
       >
-        {children}
+        <div className="max-sm:hidden w-69.5 shrink-0 border-r border-gray-500 flex flex-col  items-center h-screen py-5 overflow-hidden">
+
+          <Link href="/">
+            <h2 className="text-xl font-semibold">Movies</h2>
+          </Link>
+
+          <div className="flex-1 flex flex-col justify-center px-4">
+            <NavLinks />
+          </div>
+        </div>
+        <div className="p-4 flex w-full flex-1 min-w-0 overflow-y-auto h-screen">
+          <div className="w-full">
+            <Header />
+            {children}
+          </div>
+        </div>
       </body>
     </html>
   );
